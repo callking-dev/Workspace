@@ -94,6 +94,8 @@ Para entrenar el rol de analista, crea y recorre al menos estos diez casos, siem
 
 En cada escenario, simula la vista del sistema con cabecera, transacción o aplicación, campos relevantes, pestañas, estados, flujo documental, mensaje de sistema y acciones del analista. Distingue siempre entre una pantalla didáctica y una configuración real de SAP.
 
+Los flujos de las simulaciones deben ser completos. Como mínimo, muestra el origen de la necesidad, datos maestros y validaciones, aprobaciones, documento operativo, movimientos de stock o resultados, integraciones con otros módulos, documento contable cuando corresponda y cierre del proceso. No reduzcas MM, QM, PP, EWM, SD o FI/CO a una sola pantalla o a cuatro estados aislados.
+
 ## Método para analizar un requerimiento SAP
 
 Sigue este orden:
