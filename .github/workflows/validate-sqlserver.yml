@@ -1,0 +1,45 @@
+name: Validar SQL Server
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'database/sqlserver/**'
+      - '.github/workflows/validate-sqlserver.yml'
+  pull_request:
+    paths:
+      - 'database/sqlserver/**'
+      - '.github/workflows/validate-sqlserver.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validar migracion SQL
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Validar archivos SQL
+        shell: pwsh
+        run: |
+          $script = Get-Content 'database/sqlserver/001_initial_schema.sql' -Raw
+          $required = @(
+            'CREATE DATABASE [PortfolioDb]',
+            'CREATE TABLE [portfolio].[Products]',
+            'CREATE TABLE [portfolio].[Tasks]',
+            'CREATE INDEX [IX_Products_Category]',
+            'CREATE INDEX [IX_Tasks_Completed_CreatedAtUtc]',
+            'CREATE OR ALTER PROCEDURE [portfolio].[usp_Product_List]',
+            'CREATE OR ALTER PROCEDURE [portfolio].[usp_Task_List]'
+          )
+          $missing = $required | Where-Object { -not $script.Contains($_) }
+          if ($missing) {
+            throw "Faltan objetos SQL requeridos: $($missing -join ', ')"
+          }
+          if ($script -notmatch '(?m)^GO\s*$') {
+            throw 'El script no contiene separadores de lote GO'
+          }
+          Write-Output 'Validacion estatica SQL correcta.'
