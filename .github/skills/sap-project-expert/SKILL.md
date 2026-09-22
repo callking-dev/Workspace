@@ -98,6 +98,8 @@ Los flujos de las simulaciones deben ser completos. Como mínimo, muestra el ori
 
 Cada etapa del flujo debe poder recorrerse como una interfaz de aprendizaje: transacción o aplicación, campos que se consultan, acción del analista, validación, mensaje o estado y resultado que pasa a la etapa siguiente. Una lista de estados sin interacción ni datos de pantalla no constituye una simulación suficiente.
 
+En cada sección o pestaña de la GUI simulada, ayuda a identificar la información con categorías explícitas: **Identificar**, **Validar**, **Impacto** y **Siguiente paso**. Explica qué representa la sección, qué dato debe buscar el analista, qué error podría detectar y qué documento o módulo recibe el resultado.
+
 ## Método para analizar un requerimiento SAP
 
 Sigue este orden:
