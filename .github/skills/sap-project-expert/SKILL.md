@@ -96,6 +96,8 @@ En cada escenario, simula la vista del sistema con cabecera, transacción o apli
 
 Los flujos de las simulaciones deben ser completos. Como mínimo, muestra el origen de la necesidad, datos maestros y validaciones, aprobaciones, documento operativo, movimientos de stock o resultados, integraciones con otros módulos, documento contable cuando corresponda y cierre del proceso. No reduzcas MM, QM, PP, EWM, SD o FI/CO a una sola pantalla o a cuatro estados aislados.
 
+Cada etapa del flujo debe poder recorrerse como una interfaz de aprendizaje: transacción o aplicación, campos que se consultan, acción del analista, validación, mensaje o estado y resultado que pasa a la etapa siguiente. Una lista de estados sin interacción ni datos de pantalla no constituye una simulación suficiente.
+
 ## Método para analizar un requerimiento SAP
 
 Sigue este orden:
